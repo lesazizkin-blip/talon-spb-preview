@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+  <meta http-equiv="x-dns-prefetch-control" content="off">
+  <title>Талон СПб · Неофициальная тестовая версия</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="page">
+    <div class="preview"><b>Тестовая версия</b><span>Не городской сервис. Все талоны условные.</span></div>
+    <header>
+      <button id="back" class="back" type="button" aria-label="На шаг назад" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+      <div class="brand"><img src="./icon.svg" width="36" height="36" alt="">Талон СПб</div>
+      <span id="counter"></span>
+    </header>
+    <div id="progress" aria-hidden="true" hidden><i></i><i></i><i></i><i></i></div>
+    <main>
+      <section id="home">
+        <svg class="art" viewBox="0 0 320 214" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="none">
+          <path d="M32 157c-5-40 23-80 65-77C85 14 191-18 223 42c66 1 77 103 41 133-48 21-163 23-232-18Z" fill="#DCD9FB"/>
+          <circle cx="220" cy="51" r="32" fill="#FFD29C"/>
+          <g stroke="#7974BB" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 171h292M32 183h40m18 0h91m23 0h77M61 194h70m20 0h91"/>
+            <path d="M24 161v-35h21v35m-18-35 7-14 8 14M34 112V74m16 87v-55h28v55m-29-55c0-10 15-10 15-23 0 13 13 13 13 23M64 83V67m-5 5h10M242 161v-50h28v50m-28-50c0-16 14-15 14-32 0 17 14 16 14 32m-14-31V64m-6 7h12M275 161v-30h18v30" fill="#F7F6FF"/>
+            <path d="M20 146h61m154 0h63M57 115v18m13-18v18m180-12v15m12-15v15M63 47q8-2 12 6 3-7 12-6m154-15q9-2 12 6 3-8 12-6"/>
+          </g>
+          <g transform="rotate(-7 158 104)" stroke="#40386B" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.3">
+            <rect x="98" y="46" width="134" height="120" rx="22" fill="#A094E4"/>
+            <rect x="88" y="40" width="134" height="120" rx="22" fill="#FFFEFA"/>
+            <path d="M88 79V62q0-22 22-22h90q22 0 22 22v17Z" fill="#7162C7"/>
+            <path d="M124 28v23m62-23v23" stroke-width="12"/>
+            <path d="M124 28v23m62-23v23" stroke-width="6" stroke="#FDD3A6"/>
+            <path d="M109 98h13m18 0h13m18 0h13m-75 21h13m18 0h13m-44 21h13m18 0h13" stroke="#A09ACA" stroke-width="8"/>
+          </g>
+          <g stroke="#40386B" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2">
+            <circle cx="209" cy="137" r="39" fill="#9DE0CD"/>
+            <path d="m190 136 13 13 25-26" stroke-width="8"/>
+          </g>
+          <path d="m52 80 4 11 11 4-11 4-4 11-4-11-11-4 11-4Zm232 8 3 8 8 3-8 3-3 8-3-8-8-3 8-3Z" fill="#F39658"/>
+        </svg>
+        <h1 tabindex="-1">Приём по ОМС</h1>
+        <p>Выберите врача и поликлинику в&nbsp;Петербурге. Настоящая запись доступна на&nbsp;Горздраве.</p>
+        <button id="start" type="button" class="primary">Записаться к врачу <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+        <button id="savedRules" class="subtle" type="button" hidden>Мой тестовый поиск</button>
+        <noscript><a href="https://gorzdrav.spb.ru/service-free-schedule">Открыть Горздрав ↗</a></noscript>
+      </section>
+      <section id="person" hidden>
+        <h1 tabindex="-1">Кого записать?</h1>
+        <div class="options">
+          <button type="button" id="adult" class="pick">
+            <svg class="pic" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="11" r="6"/><path d="M6 31c0-14 24-14 24 0"/></svg>
+            Взрослого <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+          <button type="button" id="child" class="pick">
+            <svg class="pic" viewBox="0 0 36 36" aria-hidden="true"><path d="M6 15a12 12 0 0 1 24 0q6 4 0 8a12 12 0 0 1-24 0q-6-4 0-8ZM19 5c-6 0-4 8 1 5m-7 7v1m10-1v1m-8 5q3 3 6 0"/></svg>
+            Ребёнка <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
+          </button>
+        </div>
+      </section>
+      <section id="doctor" hidden>
+        <p class="crumb"></p>
+        <h1 tabindex="-1">К какому врачу?</h1>
+        <p class="hint">Это список специальностей. Доступные талоны покажет Горздрав.</p><div id="specialties" class="options"></div>
+        <a class="subtle" href="https://gorzdrav.spb.ru/service-free-schedule" rel="noopener noreferrer" target="_blank">Другие специалисты на Горздраве ↗</a>
+      </section>
+      <section id="clinics" hidden>
+        <p class="crumb"></p>
+        <h1 tabindex="-1">Выберите поликлинику</h1>
+        <p class="hint">Список неполный. Приём специалиста и прикрепление проверьте на Горздраве.</p>
+        <div class="find">
+          <label class="query">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/></svg>
+            <input id="query" type="search" autocomplete="off" spellcheck="false" maxlength="70" aria-label="Номер поликлиники или адрес" placeholder="№ или адрес">
+          </label>
+          <label class="filter">
+            <select id="area" aria-label="Район Санкт-Петербурга"><option value="">Все районы</option></select>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </label>
+        </div>
+        
+        <div class="row"><p id="status" role="status"></p><button id="reset" type="button" hidden>Сбросить</button></div>
+        <div id="results"></div>
+        <a class="subtle" href="https://gorzdrav.spb.ru/service-free-schedule" target="_blank" rel="noopener noreferrer">Другие поликлиники на Горздраве ↗</a>
+      </section>
+      <section id="confirm" hidden>
+        <h1 tabindex="-1">Запись на приём</h1>
+        <div id="selection"></div>
+        <p class="hint">Выбор не переносится автоматически. На&nbsp;Горздраве снова выберите поликлинику и врача, затем время и подтвердите запись.</p>
+        <a class="primary" id="handoff" href="https://gorzdrav.spb.ru/service-free-schedule" target="_blank" rel="noopener noreferrer">Запись на Горздраве <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M7 6h11v11"/></svg></a>
+        <div class="watchBlock">
+          <button id="watch" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 10c0-10 14-10 14 0 0 5 2 5 2 7H3c0-2 2-2 2-7m5 10q2 3 4 0"/></svg>Сообщить о талоне <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          <p id="watchState">Только тест. Поиск настоящих талонов и сообщения в Telegram не подключены.</p>
+        </div>
+        <details>
+          <summary>Другие способы записи</summary>
+          <div id="otherLinks"></div>
+        </details>
+        <button id="restart" class="subtle" type="button">Начать заново</button>
+      </section>
+      <section id="rules" hidden>
+        <h1 tabindex="-1">Тестовый поиск</h1>
+        <p class="hint">Талоны условные. Сообщения в Telegram не отправляются. При перезагрузке или закрытии тест сбросится.</p><div id="drafts"></div>
+      </section>
+    </main>
+  </div>
+  <div id="toast" role="status" hidden></div>
+  <dialog id="detail" aria-labelledby="modalHeading"><div id="sheet"></div></dialog>
+</body></html>
+
